@@ -1,0 +1,50 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: borsch
+      POSTGRES_USER: borsch
+      POSTGRES_PASSWORD: ${DB_PASS:-borsch_pass}
+      TZ: Asia/Yekaterinburg
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U borsch -d borsch"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  php:
+    build: ./docker/php
+    restart: unless-stopped
+    working_dir: /var/www/html
+    environment:
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_NAME: borsch
+      DB_USER: borsch
+      DB_PASS: ${DB_PASS:-borsch_pass}
+      APP_DEMO: ${APP_DEMO:-1}
+      APP_SEED: ${APP_SEED:-1}
+      APP_TZ: Asia/Yekaterinburg
+    volumes:
+      - .:/var/www/html
+    depends_on:
+      db:
+        condition: service_healthy
+    command: sh -c "php bin/setup.php && exec php-fpm"
+
+  web:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    ports:
+      - "${WEB_PORT:-8080}:80"
+    volumes:
+      - .:/var/www/html:ro
+      - ./docker/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - php
+
+volumes:
+  dbdata:

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Вход — Борщ и точка</title>
+<meta name="description" content="Кафе «Борщ и точка»: меню по дням недели, заказ онлайн, доставка по Челябинску.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="login">
+<header class="site-header" id="site-header"></header>
+<main>
+
+<section class="section"><div class="container">
+  <h1>Вход и регистрация</h1>
+  <div class="auth-layout">
+    <div class="card">
+      <div class="tabs" role="tablist"><button class="tab active" type="button" data-tab="login">Вход</button><button class="tab" type="button" data-tab="register">Регистрация</button></div>
+      <div id="auth-alert"></div>
+      <form id="login-form" novalidate>
+        <div class="field"><label for="l-email">Электронная почта</label><input id="l-email" name="email" type="email" autocomplete="email"><div class="error-text" data-for="email"></div></div>
+        <div class="field"><label for="l-pass">Пароль</label><input id="l-pass" name="password" type="password" autocomplete="current-password"><div class="error-text" data-for="password"></div></div>
+        <button class="btn" type="submit" style="width:100%">Войти</button>
+      </form>
+      <form id="register-form" novalidate hidden>
+        <div class="field"><label for="r-name">Имя и фамилия</label><input id="r-name" name="name" autocomplete="name"><div class="error-text" data-for="name"></div></div>
+        <div class="form-row">
+          <div class="field"><label for="r-email">Электронная почта</label><input id="r-email" name="email" type="email" autocomplete="email"><div class="error-text" data-for="email"></div></div>
+          <div class="field"><label for="r-phone">Телефон</label><input id="r-phone" name="phone" type="tel" autocomplete="tel" placeholder="+7 900 000-00-00"><div class="error-text" data-for="phone"></div></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label for="r-pass">Пароль</label><input id="r-pass" name="password" type="password" autocomplete="new-password"><div class="hint">Не короче 6 символов</div><div class="error-text" data-for="password"></div></div>
+          <div class="field"><label for="r-pass2">Повторите пароль</label><input id="r-pass2" name="password2" type="password" autocomplete="new-password"><div class="error-text" data-for="password2"></div></div>
+        </div>
+        <button class="btn" type="submit" style="width:100%">Зарегистрироваться</button>
+      </form>
+    </div>
+    <div class="card">
+      <h2 style="font-size:22px">Зачем нужен аккаунт</h2>
+      <p class="muted">Зарегистрированный клиент оформляет заказы, видит их статус и историю, повторяет прошлые заказы в один клик и сохраняет адрес доставки.</p>
+      <p class="muted">Гости могут смотреть меню на любой день недели и контакты.</p>
+      <p id="demo-hint">Хотите быстро посмотреть возможности каждой роли? <a href="test-profile.html">Откройте тестовый профиль</a>.</p>
+    </div>
+  </div>
+</div></section>
+</main>
+<footer class="site-footer" id="site-footer"></footer>
+<script src="js/core.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>
